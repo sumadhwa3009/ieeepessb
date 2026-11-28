@@ -1,7 +1,15 @@
 import { NavLink } from "react-router-dom";
+import { useEffect, useState } from "react";
 import styles from "../styles/NotFound.module.css";
 
 export default function NotFound() {
+  useEffect(() => {
+
+    document.title =
+      "Page NotFound";
+
+  }, []);
+
   return (
     <div className={styles.notfound}>
       <div className={styles.icon}>😕</div>

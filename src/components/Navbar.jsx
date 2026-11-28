@@ -47,17 +47,26 @@ export default function Navbar() {
         {/* Navigation */}
         <nav className={`${styles.nav} ${menuOpen ? styles.open : ""}`}>
           <ul>
-            {["Home", "About", "Events", "Gallery", "Team", "Contact"].map((item) => (
-              <li key={item}>
+            {
+  [
+    { label: "Home", path: "/" },
+    { label: "About", path: "/about" },
+    { label: "Events", path: "/events" },
+    { label: "Power Pulse", path: "/powerpulse" },
+    { label: "Gallery", path: "/gallery" },
+    { label: "Team", path: "/team" },
+    { label: "Contact", path: "/contact" },
+  ].map((item) => (
+              <li key={item.path}>
                 <NavLink
-                  to={item === "Home" ? "/" : `/${item.toLowerCase()}`}
-                  end={item === "Home"}
+                  to={item.path}
+                  end={item.label === "Home"}
                   className={({ isActive }) =>
                     isActive ? `${styles.link} ${styles.active}` : styles.link
                   }
                   onClick={() => setMenuOpen(false)}
                 >
-                  {item}
+                  {item.label}
                 </NavLink>
               </li>
             ))}

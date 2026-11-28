@@ -12,6 +12,13 @@ export default function Team() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+
+    document.title =
+      "Team | IEEE PES BMSIT&M";
+
+  }, []);
+
+  useEffect(() => {
     let mounted = true;
 
     const loadMembers = async () => {

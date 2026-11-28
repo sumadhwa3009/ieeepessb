@@ -1,0 +1,260 @@
+.title {
+  font-size: 1.7rem;
+  text-align: left;
+  margin-bottom: 2rem;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.disabledCard {
+  opacity: 0.65;
+  cursor: not-allowed;
+  position: relative;
+}
+
+.disabledCard:hover {
+  transform: none !important;
+}
+
+/* =========================================
+   FULLSCREEN PREMIUM QUIZ MODAL
+========================================= */
+
+.quizModalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(20px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  padding: 24px;
+  animation: fadeIn 0.25s ease;
+}
+
+/* MAIN FULLSCREEN CONTAINER */
+
+.quizModalContainer {
+  width: 100%;
+  max-width: 1250px;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 14px;
+  background:
+    rgba(221, 221, 221, 0.25);
+  border:
+    1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(20px);
+  box-shadow:
+    0 30px 100px rgba(124, 124, 124, 0.5);
+}
+/* HEADER */
+
+.quizModalHeader {
+  flex-shrink: 0;
+  padding: 28px 34px 18px 34px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom:
+    1px solid rgba(255,255,255,0.06);
+}
+
+/* TITLE */
+
+.quizModalTitle h3 {
+  font-size: 2rem;
+  font-weight: 500;
+  color: gainsboro;
+  margin: 0 0 10px 0;
+}
+
+.quizModalTitle p {
+  color: gainsboro;
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+/* CLOSE BUTTON */
+
+.closeModalBtn {
+  width: 54px;
+  height: 54px;
+  border: none;
+  border-radius: 50%;
+  background: rgb(244, 171, 0);
+  color: white;
+  font-size: 2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.25s ease;
+}
+
+.closeModalBtn:hover {
+  transform: rotate(90deg);
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* QUIZ BODY */
+
+.quizModalBody {
+  flex: 1;
+
+  overflow-y: auto;
+
+  padding: 28px 34px 34px 34px;
+
+  scrollbar-width: thin;
+  scrollbar-color:
+    rgba(255,255,255,0.18)
+    transparent;
+
+  scroll-behavior: smooth;
+}
+
+.quizModalBody::-webkit-scrollbar {
+  width: 8px;
+}
+
+.quizModalBody::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.quizModalBody::-webkit-scrollbar-thumb {
+  background:
+    rgba(255,255,255,0.16);
+
+  border-radius: 999px;
+
+  backdrop-filter: blur(10px);
+}
+
+.quizModalBody::-webkit-scrollbar-thumb:hover {
+  background:
+    rgba(255,255,255,0.28);
+}
+
+/* =========================
+   QUIZ CONTENT PROTECTION
+========================= */
+
+.quizProtected {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  caret-color: transparent;
+}
+
+/* Disable image drag */
+
+.quizProtected img {
+  pointer-events: none;
+}
+
+/*Loader*/
+.loaderOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999999;
+
+  background: rgba(0,0,0,0.35);
+  backdrop-filter: blur(12px);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.loaderCard {
+  padding: 28px 36px;
+  border-radius: 24px;
+
+  background: rgba(255,255,255,0.08);
+
+  backdrop-filter: blur(18px);
+
+  border: 1px solid rgba(255,255,255,0.12);
+
+  text-align: center;
+
+  color: white;
+}
+
+.loaderSpinner {
+  width: 48px;
+  height: 48px;
+
+  margin: 0 auto 18px;
+
+  border: 4px solid rgba(255,255,255,0.2);
+  border-top: 4px solid #ffb400;
+
+  border-radius: 50%;
+
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+  .quizModalOverlay {
+    padding: 10px;
+    align-items: center;
+  }
+
+  .quizModalContainer {
+    width: 100%;
+    max-height: 96vh;
+
+    border-radius: 24px;
+  }
+
+  .quizModalHeader {
+    padding: 20px 20px 14px 20px;
+  }
+
+  .quizModalBody {
+    padding: 18px;
+  }
+
+  .quizModalTitle h3 {
+    font-size: 1.7rem;
+  }
+
+  .quizModalTitle p {
+    font-size: 0.9rem;
+  }
+
+  .closeModalBtn {
+    width: 42px;
+    height: 42px;
+    font-size: 1.4rem;
+  }
+}
+
+/* ANIMATION */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}

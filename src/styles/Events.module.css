@@ -1,142 +1,728 @@
-/* Section Wrapper */
+/* =========================================================
+   EVENTS PAGE
+   ========================================================= */
+
 .section {
-  padding: 4rem 2rem;
+  width: 100%;
   max-width: 1200px;
-  margin: auto;
+  margin: 0 auto;
+  padding: 4rem 2rem;
 }
 
 .section-title {
-  font-size: 2rem;
-  margin-bottom: 2rem;
+  margin-bottom: 1rem;
   text-align: center;
+  font-size: 2rem;
   font-weight: 700;
   color: var(--primary-color);
 }
 
-.section p {
+.sectionIntro {
+  margin: 0 auto;
   text-align: center;
-  margin: auto;
-  font-size: 1.2rem;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--text-color);
 }
 
-/* Events Grid */
+/* =========================================================
+   EVENT GRID
+   ========================================================= */
+
 .events-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 2rem;
+  gap: 1.6rem;
 }
 
-/* Upcoming Event Cards */
+/* =========================================================
+   EVENT CARD
+   ========================================================= */
+
 .event-card {
-  padding: 2rem;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  position: relative;
+  width: 100%;
+  min-height: 285px;
+  padding: 1.8rem;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.18),
+    rgba(255, 255, 255, 0.07)
+  );
+  backdrop-filter: blur(16px) saturate(120%);
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
   color: var(--text-color);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  appearance: none;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease;
 }
 
 .event-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+  transform: translateY(-7px);
+  border-color: rgba(0, 98, 155, 0.4);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.24),
+    rgba(255, 255, 255, 0.1)
+  );
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.23);
 }
 
-.event-card h2 {
-  font-size: 1.4rem;
+.event-card:focus-visible {
+  outline: none;
+  transform: translateY(-5px);
+  border-color: rgba(0, 98, 155, 0.55);
+  box-shadow:
+    0 18px 38px rgba(0, 0, 0, 0.23),
+    0 0 0 3px rgba(0, 98, 155, 0.18);
+}
+
+.cardGlow {
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  top: -85px;
+  right: -65px;
+  border-radius: 50%;
+  background: rgba(0, 98, 155, 0.18);
+  filter: blur(25px);
+  pointer-events: none;
+  opacity: 0.7;
+  transition:
+    transform 0.4s ease,
+    opacity 0.4s ease;
+}
+
+.event-card:hover .cardGlow,
+.event-card:focus-visible .cardGlow {
+  transform: scale(1.25);
+  opacity: 1;
+}
+
+.cardContent {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.cardTopRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+  padding-right: 1.75rem;
+}
+
+.cardEyebrow {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--primary-color);
+}
+
+.ongoingBadge,
+.modalStatus {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  border: 1px solid rgba(67, 160, 71, 0.28);
+  border-radius: 999px;
+  background: rgba(67, 160, 71, 0.1);
+  color: #2f7d34;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.ongoingBadge {
+  padding: 0.4rem 0.55rem;
+}
+
+.cardTitle {
+  display: block;
   margin-bottom: 0.8rem;
+  padding-right: 2rem;
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.2;
   color: var(--accent-color);
 }
 
-.event-card .event-date {
+.event-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+  font-size: 0.92rem;
   font-weight: 600;
   color: var(--text-color);
-  margin-bottom: 0.8rem;
 }
 
-.event-card p {
+.cardDescription {
+  display: block;
+  max-width: 42rem;
+  font-size: 0.97rem;
+  line-height: 1.65;
+  color: var(--text-color);
+}
+
+.cardHint {
+  position: absolute;
+  z-index: 2;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--primary-color);
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+.event-card:hover .cardHint,
+.event-card:focus-visible .cardHint {
+  transform: translateX(3px);
+  background: var(--primary-color);
+  color: #fff;
+}
+
+/* =========================================================
+   EMPTY STATE
+   ========================================================= */
+
+.emptyState {
+  width: min(620px, 100%);
+  margin: 0 auto;
+  padding: 1.5rem 1.75rem;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+.emptyStateEyebrow {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--primary-color);
+}
+
+.emptyState p {
+  margin: 0;
   font-size: 1rem;
-  text-align: justify;
-  margin-bottom: 0.8rem;
+  line-height: 1.6;
   color: var(--text-color);
 }
 
-/* Past Events */
-.past-event-card {
-  padding: 1.8rem;
-  border-radius: 12px;
-  background: rgba(7, 7, 7, 0.05);
-  border: 1px solid rgba(21, 21, 21, 0.15);
-  backdrop-filter: blur(6px);
-  color: var(--accent-color);
-  box-shadow: 0 3px 10px rgba(18, 18, 18, 0.25);
-  transition: transform 0.2s ease;
+/* =========================================================
+   MODAL BACKDROP
+   ========================================================= */
+
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(4, 12, 20, 0.72);
+  backdrop-filter: blur(16px) saturate(115%);
+  -webkit-backdrop-filter: blur(16px) saturate(115%);
+  animation: backdropIn 0.22s ease-out forwards;
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
 
-.past-event-card:hover {
-  transform: translateY(-4px);
-}
+/* =========================================================
+   MODAL
+   ========================================================= */
 
-.past-event-card h3 {
-  font-size: 1.25rem;
-  margin-bottom: 0.4rem;
-  font-weight: 600;
-  color: var(--color-accent);
-}
-
-.past-event-card .event-date {
-  font-weight: 600;
+.eventModal {
+  position: relative;
+  width: min(900px, calc(100vw - 48px));
+  max-width: 900px;
+  max-height: min(820px, calc(100dvh - 48px));
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  background: linear-gradient(
+    145deg,
+    rgba(248, 251, 253, 0.9),
+    rgba(231, 239, 245, 0.82)
+  );
+  backdrop-filter: blur(28px) saturate(135%);
+  -webkit-backdrop-filter: blur(28px) saturate(135%);
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  border-radius: 26px;
+  box-shadow:
+    0 35px 90px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
   color: var(--text-color);
-  margin-bottom: 0.8rem;
+  isolation: isolate;
+  animation:
+    modalIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.past-event-card p {
+.eventModal::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+.modalGlowTop {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  top: -170px;
+  right: -100px;
+  border-radius: 50%;
+  background: rgba(0, 98, 155, 0.13);
+  filter: blur(30px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.modalGlowBottom {
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  left: -150px;
+  bottom: -140px;
+  border-radius: 50%;
+  background: rgba(67, 160, 71, 0.1);
+  filter: blur(35px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.modalContent {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  padding: 3rem 3.2rem 2.7rem;
+  box-sizing: border-box;
+}
+
+.closeButton {
+  position: absolute;
+  top: 1.15rem;
+  right: 1.15rem;
+  z-index: 5;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  color: rgba(20, 30, 40, 0.72);
+  cursor: pointer;
+  transition:
+    background 0.22s ease,
+    color 0.22s ease,
+    transform 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.closeButton:hover {
+  background: var(--primary-color);
+  color: #fff;
+  transform: rotate(6deg);
+  box-shadow: 0 6px 16px rgba(0, 98, 155, 0.2);
+}
+
+.closeButton:focus-visible {
+  outline: 3px solid rgba(0, 98, 155, 0.2);
+  outline-offset: 2px;
+}
+
+.modalHeader {
+  min-width: 0;
+  padding-right: 2.5rem;
+}
+
+.modalEyebrow {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--primary-color);
+}
+
+.modalStatusRow {
+  min-height: 0;
+  margin-bottom: 0.7rem;
+}
+
+.modalStatus {
+  padding: 0.42rem 0.65rem;
+}
+
+.eventModal h2 {
+  max-width: 760px;
+  margin: 0 0 1.1rem;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.06;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  color: #252c32;
+  overflow-wrap: anywhere;
+}
+
+.modalMeta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.modalMeta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: rgba(35, 45, 55, 0.72);
+}
+
+.modalDivider {
+  width: 100%;
+  height: 1px;
+  margin: 1.9rem 0 1.7rem;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 98, 155, 0.22),
+    rgba(0, 0, 0, 0.08),
+    transparent
+  );
+}
+
+.contentLabel {
+  display: block;
+  margin-bottom: 0.65rem;
+  font-size: 0.73rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--primary-color);
+}
+
+.descriptionBlock {
+  min-width: 0;
+}
+
+.descriptionBlock p {
+  max-width: 72ch;
+  margin: 0;
   font-size: 1rem;
-  text-align: justify;
-  margin-bottom: 0.6rem;
-  color: var(--text-color);
+  line-height: 1.8;
+  color: rgba(35, 43, 50, 0.84);
+  overflow-wrap: anywhere;
 }
 
-/* Responsive Design */
-@media (max-width: 1024px) {
-  .hero {
-    padding: 5rem 1.5rem;
+.sourceLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 1.25rem;
+  color: var(--primary-color);
+  font-size: 0.85rem;
+  font-weight: 650;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition:
+    border-color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.sourceLink:hover {
+  border-bottom-color: currentColor;
+  opacity: 0.8;
+}
+
+.sourceLink:focus-visible {
+  outline: 3px solid rgba(0, 98, 155, 0.16);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.galleryAction,
+.upcomingAction {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-top: 2.2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.09);
+}
+
+.galleryActionText,
+.upcomingAction {
+  min-width: 0;
+}
+
+.galleryActionText p,
+.upcomingAction p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: rgba(35, 43, 50, 0.68);
+}
+
+.upcomingAction {
+  flex-wrap: wrap;
+}
+
+.upcomingAction > .contentLabel,
+.upcomingAction > p {
+  flex-basis: 100%;
+}
+
+.galleryLink {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 42px;
+  padding: 0.7rem 1.05rem;
+  border: 1px solid rgba(0, 98, 155, 0.16);
+  border-radius: 999px;
+  background: var(--primary-color);
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(0, 98, 155, 0.2);
+  transition:
+    transform 0.22s ease,
+    background 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.galleryLink:hover {
+  transform: translateY(-2px);
+  background: #00567f;
+  box-shadow: 0 11px 25px rgba(0, 98, 155, 0.26);
+}
+
+.galleryLink:focus-visible {
+  outline: 3px solid rgba(0, 98, 155, 0.2);
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+
+@keyframes backdropIn {
+  from {
+    opacity: 0;
   }
-  .hero h1 {
-    font-size: 2.5rem;
-  }
-  .hero p {
-    font-size: 1.1rem;
+
+  to {
+    opacity: 1;
   }
 }
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.975);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
 
 @media (max-width: 768px) {
-  .hero {
-    padding: 4rem 1.2rem;
-  }
-  .hero h1 {
-    font-size: 2rem;
-  }
-  .hero p {
-    font-size: 1rem;
-  }
   .section {
     padding: 3rem 1.5rem;
   }
+
+  .events-grid {
+    gap: 1.25rem;
+  }
+
+  .event-card {
+    min-height: 265px;
+  }
+
+  .modalBackdrop {
+    padding: 16px;
+  }
+
+  .eventModal {
+    width: calc(100vw - 32px);
+    max-height: calc(100dvh - 32px);
+    border-radius: 22px;
+  }
+
+  .modalContent {
+    padding: 2.8rem 1.7rem 1.7rem;
+  }
+
+  .eventModal h2 {
+    font-size: clamp(1.85rem, 7vw, 2.45rem);
+  }
+
+  .galleryAction,
+  .upcomingAction {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .galleryLink {
+    width: fit-content;
+  }
 }
 
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
 @media (max-width: 500px) {
-  .hero {
-    padding: 3rem 1rem;
-  }
-  .hero h1 {
-    font-size: 1.7rem;
-  }
-  .hero p {
-    font-size: 0.95rem;
-  }
   .section {
-    padding: 2rem 1rem;
+    padding: 2.5rem 1rem;
+  }
+
+  .section-title {
+    font-size: 1.75rem;
+  }
+
+  .event-card {
+    min-height: 245px;
+    padding: 1.45rem;
+  }
+
+  .cardTopRow {
+    padding-right: 1.6rem;
+  }
+
+  .cardTitle {
+    font-size: 1.3rem;
+    padding-right: 1.8rem;
+  }
+
+  .cardDescription {
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+
+  .cardHint {
+    right: 1rem;
+    bottom: 1rem;
+    width: 36px;
+    height: 36px;
+  }
+
+  .modalBackdrop {
+    padding: 10px;
+  }
+
+  .eventModal {
+    width: calc(100vw - 20px);
+    max-height: calc(100dvh - 20px);
+    border-radius: 20px;
+  }
+
+  .modalContent {
+    padding: 2.7rem 1.25rem 1.35rem;
+  }
+
+  .closeButton {
+    top: 0.8rem;
+    right: 0.8rem;
+    width: 36px;
+    height: 36px;
+  }
+
+  .modalHeader {
+    padding-right: 2rem;
+  }
+
+  .eventModal h2 {
+    font-size: 1.9rem;
+    line-height: 1.08;
+  }
+
+  .descriptionBlock p {
+    font-size: 0.94rem;
+    line-height: 1.7;
+  }
+
+  .galleryAction,
+  .upcomingAction {
+    margin-top: 1.8rem;
+    padding-top: 1.25rem;
+  }
+
+  .galleryLink {
+    width: 100%;
+  }
+
+  .emptyState {
+    padding: 1.25rem;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .event-card,
+  .cardGlow,
+  .cardHint,
+  .eventModal,
+  .galleryLink,
+  .closeButton {
+    transition: none;
+  }
+
+  .modalBackdrop,
+  .eventModal {
+    animation: none;
   }
 }

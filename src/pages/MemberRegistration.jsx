@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import styles from "../styles/MemberRegistration.module.css";
 import { useNavigate } from "react-router-dom";
 import { db } from "../firebase";
@@ -9,6 +9,13 @@ import imageCompression from "browser-image-compression";
 export default function MemberRegistration() {
   const navigate = useNavigate();
   const FORM_OPEN = false; // set to FALSE to stop entries or TRUE to enable form entries
+
+  useEffect(() => {
+
+    document.title =
+      "Member Registration | IEEE PES BMSIT&M";
+
+  }, []);
 
   if (!FORM_OPEN) {
     return (
