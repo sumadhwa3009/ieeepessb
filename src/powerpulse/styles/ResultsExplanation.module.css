@@ -1,0 +1,245 @@
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,
+      minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.statCard {
+  padding: 1.5rem;
+  border-radius: 12px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transition: transform 0.2s ease;
+}
+
+.statCard:hover {
+  transform: translateY(-4px);
+}
+
+.statCard h3 {
+  margin-bottom: 10px;
+  font-size: 1rem;
+}
+
+.statCard p {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent-color);
+}
+
+.sectionCard {
+  margin-top: 2rem;
+  padding: 2rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+
+.emptyResult h3 {
+  color: var(--primary-color);
+}
+
+.resultContainer {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 24px;
+
+  /*Pop-up Styles*/
+
+  background: rgba(30, 41, 59, 0.95);
+  /* Deep slate gray with 95% opacity to block background text */
+  backdrop-filter: blur(12px);
+  /* Premium frosted-glass look */
+  -webkit-backdrop-filter: blur(12px);
+  /* Safari support */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  /* Crisp, subtle border edge */
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+  /* Deep drop shadow */
+  color: #f8fafc;
+
+  border-radius: 16px;
+}
+
+
+
+.resultContainer h2 {
+  text-align: left;
+  margin-bottom: 24px;
+  color: var(--primary-color);
+}
+
+.resultContainer input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  margin-bottom: 16px;
+  font-size: 16px;
+}
+
+.resultContainer button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background: black;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  margin-bottom: 32px;
+}
+
+.resultCard {
+  background: white;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.resultCard h2 {
+  margin-bottom: 12px;
+}
+
+.resultCard h3 {
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.resultCard h4 {
+  margin-top: 28px;
+  margin-bottom: 12px;
+}
+
+.resultCard p {
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+
+.resultQuestion {
+  padding: 20px;
+  border-radius: 12px;
+  background: #f7f7f7;
+  margin-top: 20px;
+}
+
+.correctAnswer {
+  color: green;
+  font-weight: 600;
+}
+
+.wrongAnswer {
+  color: red;
+  font-weight: 600;
+}
+
+/* In ResultsExplanation.module.css */
+
+/* Top Header Title block */
+.resultSummary h2 {
+  color: #ffffff;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.resultSummary p {
+  color: #cbd5e1;
+  /* Soft light gray for the subtitle */
+}
+
+/* Fix for the missing labels inside the Stat Cards */
+.statCard {
+  background: rgba(255, 255, 255, 0.06);
+  /* Glass-like surface for your metric blocks */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+}
+
+.statCard h3 {
+  color: #94a3b8;
+  /* Light slate gray for titles like "Weekly Score" */
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+
+.statCard p {
+  color: #fbbf24;
+  /* Amber-gold for numbers like 320, 630, 2, and 3 */
+  font-size: 2rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+/* The wrapper block for each question row */
+.correctResultCard,
+.wrongResultCard {
+  background: rgba(15, 23, 42, 0.6);
+  /* Even darker background wrapper for cards */
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.correctResultCard {
+  border-left: 5px solid #10b981;
+  /* Deep emerald green border accent for correct answers */
+}
+
+.wrongResultCard {
+  border-left: 5px solid #ef4444;
+  /* Vivid red border accent for wrong answers */
+}
+
+/* Question body typography */
+.questionText {
+  color: #f1f5f9;
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* Explanations text customization box */
+.explanationBox {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 8px;
+  padding: 14px;
+  margin-top: 12px;
+}
+
+.explanationBox h4 {
+  color: #38bdf8;
+  /* Deep sky blue title heading for 'Explanation' text label */
+  margin-bottom: 6px;
+}
+
+.explanationBox p {
+  color: #cbd5e1;
+  /* Soft grayish-white layout text for the Markdown text body */
+  line-height: 1.6;
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+  .resultContainer {
+    padding: 16px;
+  }
+
+  .resultCard {
+    padding: 20px;
+  }
+
+  .resultContainer h1 {
+    font-size: 24px;
+  }
+}

@@ -16,6 +16,7 @@ async function generateSitemap() {
       { url: "/team", changefreq: "monthly", priority: 0.8 },
       { url: "/events", changefreq: "monthly", priority: 0.8 },
       { url: "/contact", changefreq: "monthly", priority: 0.8 },
+      { url: "/powerpulse", changefreq: "weekly", priority: 0.95 },
       { url: "/notfound", changefreq: "yearly", priority: 0.3 },
     ];
 

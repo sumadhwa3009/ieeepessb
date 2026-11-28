@@ -5,8 +5,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 This is the official multi-page website of the **IEEE PES Student Branch Chapter**
-It provides information about the chapter, upcoming events, registration forms (planned), and showcases the work of the PES Student Branch community.  
-The site is designed with a modern glassmorphic UI, responsive design, and smooth navigation.
+It provides information about the chapter, upcoming events, registration forms (planned) and showcases the work of the PES Student Branch community.  
+The site is designed with a modern glassmorphic UI, responsive design and smooth navigation.
 
 ---
 
@@ -25,6 +25,11 @@ The site is designed with a modern glassmorphic UI, responsive design, and smoot
 - **Events Section**
 
   - Displays ongoing and past events.
+
+- **Power Pulse**
+
+  - It is an integrated weekly technical quiz and engagement platform
+  - Participant dashboard + Admin Console
 
 - **Team Page**
 
@@ -54,9 +59,11 @@ The site is designed with a modern glassmorphic UI, responsive design, and smoot
 | **Routing**              | React Router DOM (Multi-Page routing)                          |
 | **Styling**              | CSS Modules, Fonts (Google Font - Ubuntu Sans-serif)           |
 | **Hosting**              | Firebase Hosting (Free Hosting)                                |
-| **Backend (Planned)**    | Firebase Authentication & Firestore                            |
-| **Animations (Planned)** | `AOS.js` (scroll effects), `particles.js` (background glitter) |
+| **Database**             | Firebase Firestore                                             |
+| **Authentication**       | Firebase Authentication (Google Sign-In for Admins)            |
 | **Icons & Social links** | Font Awesome                                                   |
+| **Email Control**        | EmailJS                                                        |
+| **Cloud Storage**        | Cloudinary                                                     |
 | **Version Control**      | Git + GitHub                                                   |
 
 ---
@@ -102,6 +109,7 @@ src/
  │   ├── Navbar.module.css
  │   ├── NotFound.module.css
  │   └── Team.module.css
+ ├── PowerPulse/
  ├── App.css
  ├── App.jsx
  ├── index.css
@@ -121,12 +129,195 @@ public/
  └── ....
 ```
 
+```
+PowerPulse/
+ ├── pages/
+ │   ├── PowerPulseLanding.jsx
+ │   ├── ParticipantDashboard.jsx
+ │   ├── QuizPage.jsx
+ │   ├── ResultsDashboard.jsx
+ │   └── AdminPanel.jsx
+ │
+ ├── components/
+ │   ├── QuestionCard.jsx
+ │   ├── ParticipantResultSection.jsx
+ │   ├── LeaderboardCard.jsx
+ │   └── ...
+ │
+ ├── services/
+ │   ├── adminAuthService.js
+ │   ├── adminService.js
+ │   ├── dashboardService.js
+ │   ├── leaderboardService.js
+ │   ├── quizService.js
+ │   ├── resultService.js
+ │   ├── userService.js
+ │   └── ...
+ │
+ └── styles/
+     ├── AdminPanel.module.css
+     ├── ParticipantDashboard.module.css
+     ├── ParticipantResultSection.module.css
+     ├── QuizPage.module.css
+     ├── PowerPulseLanding.module.css
+     └── ...
+```
+> The exact component/service list may grow as Power Pulse continues to
+> evolve. The structure above describes the current major Power Pulse
+> modules.
+
 > **Note:** Files in the `public` directory are served from the root.  
 > Example: `/images/ieee-pes-logo.png` (not `/public/images/...`).
 
 ---
 
 ## Future Enhancements (Planned)
+
+## Event Registration Integration
+
+The standalone Event Registration module now lives in `src/events` and uses
+the website's existing Firebase client from `src/firebase.js`. It does not
+create a second Firebase app, use emulators, or change the existing Firebase
+project configuration.
+
+Public registration routes are available at:
+
+- `/events/registrations` — published event registrations
+- `/events/:eventSlug` — event details
+- `/events/:eventSlug/register` — participant registration
+- `/events/:eventSlug/registration-success` — a signed-in participant's
+  registration confirmation
+
+Administrative routes are available at `/admin/events`,
+`/admin/events/new`, `/admin/events/:eventId`, and
+`/admin/events/:eventId/registrations`. They reuse the existing
+`admin_config/admins` allow-list document and require its `authorizedEmails`
+array; `adminEnabled: false` disables access.
+
+### Required production configuration
+
+No production Firebase records or security rules were changed as part of this
+integration. Before enabling the module in production,
+an authorized Firebase administrator must review and deploy security rules that
+secure the module's `events`, `eventRegistrations`, `participantProfiles`, and
+`pesMemberDirectory` collections while preserving all existing PES and Power
+Pulse access. The committed website rule currently expires on 2025-10-08, so it
+denies all production Firestore access after that date. The standalone module's
+rule file is a reference implementation only and must not be copied over the
+website rules without a combined security review.
+
+The module expects Google sign-in users to have verified email addresses. Its
+member-only flow expects a read-only `pesMemberDirectory/{lowercase-email}`
+document, containing any of `name`, `email`, `phone`, `usn`, `branch`, `year`,
+and `college`; if the existing member system uses a different source, implement
+a reviewed adapter through `setMemberProfileProvider` rather than duplicating
+member data.
+
+Runtime dependencies (`firebase`, `react`, `react-router-dom`, and
+`lucide-react`) are already present in this website. The copied unit tests need
+the standalone project's Vitest and Testing Library development dependencies if
+they are to be run here; they were not added to avoid changing the existing
+dependency lockfile.
+
+### Shared event catalogue and migration
+
+The public Events page retains its existing cards, grouping, modal, gallery
+links, and external registration links. It attempts to load public managed
+events through `src/events/services/publicWebsiteEventService.js`; until the
+collection contains verified migrated records (or when Firestore denies access),
+it continues to display `src/data/eventsData.js` as a read-only fallback.
+
+The legacy catalogue contains 11 records. The migration explicitly excludes
+the two active upcoming records, **KillSwitch 2.0** (`killswitch-2-0`) and
+**InnoVolt 16-Hour Hackathon** (`innovolt-16-hour-hackathon`), leaving 9
+historical records eligible for migration. `id` maps to the document
+ID and `slug`; title, descriptions, dates, and venue map to identically named
+managed fields. Legacy-only `displayDate`, `type`, `galleryQuery`, `vtoolsUrl`,
+and `registrationUrl` are retained under `legacy.*`. A combined Firestore
+schema/rules review must permit that map before migration. Existing external
+registration URLs remain external; only a managed event in
+`REGISTRATION_OPEN` uses the internal dynamic form.
+
+Eligible legacy records are written as public `COMPLETED` events, preserving
+their original dates and preventing new registrations. Until migration has
+been verified, the public page retains every unmatched legacy record through a
+controlled, ID-deduplicated fallback; Firestore records win for matching IDs.
+Once all legacy IDs have Firestore counterparts, the same logic naturally
+renders the Firestore-only catalogue.
+
+Run `node scripts/migrate-events-to-firestore.mjs` to inspect the migration.
+It is dry-run by default, reports records and duplicate IDs, and cannot write
+unless both `--apply` and `--allow-writes` are supplied with approved service
+account credentials. Existing documents are skipped, never overwritten.
+
+### Registration-management Firestore index
+
+The administrator registration list queries `eventRegistrations` with
+`eventId == <event id>` and `registeredAt DESC`, including paginated requests.
+`firestore.indexes.json` therefore defines the required composite index:
+`eventId ASC, registeredAt DESC`. Deploy only this configuration after review
+with `firebase deploy --only firestore:indexes` from this project; do not use a
+general hosting deployment for the index change.
+
+### Digital passes and attendance check-in
+
+New registrations record an independent attendance state (`NOT_CHECKED_IN` or
+`PRESENT`) and receive a browser-generated PDF event pass. Its QR payload is an
+opaque, random attendance token only; it does not encode a name, email, UID, or
+reference number. Existing registrations are not rewritten, so passes for them
+remain unavailable until an authorised, separately reviewed migration is
+planned.
+
+The administrator registration page provides separate registration and
+attendance CSV exports plus a camera QR scanner. Scanning calls the callable
+Cloud Function `checkInEventRegistration`; it verifies the authenticated user
+against the existing `admin_config/admins` schema, resolves the opaque token,
+and uses a Firestore transaction to make check-in idempotent. The browser does
+not directly write attendance fields.
+
+The function source is in `functions/index.js` and `firebase.json` now declares
+that source. It has **not** been deployed. Before an authorised administrator
+deploys it, they must first replace the expired blanket Firestore rules with a
+reviewed least-privilege ruleset that preserves PES and Power Pulse behaviour.
+Deploying the callable function is a separate reviewed operation (for example,
+`firebase deploy --only functions:checkInEventRegistration`) and was not run by
+this integration. QR scanning will report an unavailable check-in endpoint
+until that deployment is complete.
+
+The registrations page also supports manual check-in using the existing
+`PES-XXXX-XXXX` registration reference. Both manual and QR check-in call the
+same `checkInEventRegistration` callable, which independently verifies the
+event, the existing administrator allow-list, and the current attendance state
+inside one Firestore transaction. The page shows local attendance progress only
+after that callable confirms success; it does not reload or write attendance
+from the browser.
+
+Registration CSV exports include the standard registration fields and every
+configured field from the event form (including readable checkbox and yes/no
+values). Attendance CSV exports include the same columns plus attendance
+status, check-in timestamp, and checking administrator. Tokens are never
+exported. Duplicate form labels are preserved as `Label`, `Label (2)`, and so
+on.
+
+Attendance counts use eligible `REGISTERED` registrations and `PRESENT`
+records only. The added index definitions in `firestore.indexes.json` are
+required before live aggregate counts can run in production. After review,
+deploy indexes and the updated callable separately:
+
+`firebase deploy --only firestore:indexes`
+
+`firebase deploy --only functions:checkInEventRegistration`
+
+Neither command was run by this integration.
+
+### Central administration
+
+Administrative access begins at `/admin-login`. It uses the same Firebase auth
+instance and the existing `admin_config/admins` allow-list, then redirects an
+authorised user to `/admin`. The central dashboard currently exposes Event
+Management only; Power Pulse administration remains unchanged. Event-management
+routes are `/admin/events`, `/admin/events/create`,
+`/admin/events/:eventId/edit`, and `/admin/events/:eventId/registrations`.
 
 - Event registration forms integrated with **Firebase Firestore**
 - Admin portal for managing event details and updates

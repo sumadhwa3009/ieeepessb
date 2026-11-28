@@ -3,27 +3,31 @@ import styles from "../styles/Home.module.css";
 import { Link } from "react-router-dom";
 
 export default function Home() {
-  const [scrollUp, setScrollUp] = useState(false); // <-- added state
+  const [scrollUp, setScrollUp] = useState(false);
   let lastScroll = 0;
+
+  useEffect(() => {
+
+    document.title =
+      "IEEE PES BMSIT&M";
+
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
       const currentScroll = window.scrollY;
 
       if (currentScroll < lastScroll) {
-        setScrollUp(true); // scrolling up
+        setScrollUp(true);
       } else {
-        setScrollUp(false); // scrolling down
+        setScrollUp(false);
       }
 
       lastScroll = currentScroll;
     };
 
     window.addEventListener("scroll", handleScroll);
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
@@ -33,28 +37,30 @@ export default function Home() {
         className={`${styles.hero} ${scrollUp ? styles["scroll-up"] : ""}`}
       >
         <img src="../../images/ieee-pes-logo.png" alt="pes_logo" />
+
         <h1>
-          IEEE POWER AND ENERGY SOCIETY <br />
+          IEEE POWER & ENERGY SOCIETY <br />
         </h1>
+
         <p>
-          PES Student Branch Chapter is more than just a community - it's a
-          platform to learn, <br />
-          lead and create meaningful impact in the power and energy domain.
+          Powering innovation. Energizing the future. <br />
+          A community where technology meets sustainability, enabling students
+          to learn, lead, and build impactful energy solutions.
         </p>
+
         <a href="#highlights" className="btn btn-outline">
-          Learn More
+          Explore More
         </a>
       </section>
-
-      {/* ...rest remains exactly the same */}
 
       {/* Highlights Section */}
       <section id="highlights" className={styles.highlights}>
         <div className={`card glass ${styles.card}`}>
           <h3>About the Chapter</h3>
           <p>
-            PES Student Branch Chapter nurtures young minds with knowledge,
-            skills, and experiences beyond the classroom.
+            A dynamic student community driving innovation in power systems,
+            renewable energy, and sustainable technologies through learning and
+            hands-on experience.
           </p>
           <Link to="/about" className="btn btn-outline">
             Explore More
@@ -64,8 +70,8 @@ export default function Home() {
         <div className={`card glass ${styles.card}`}>
           <h3>Membership</h3>
           <p>
-            Become part of a global network of experts and students working
-            together to solve energy challenges.
+            Join a global network of engineers, researchers, and innovators
+            working together to solve real-world energy challenges.
           </p>
           <Link to="/team" className="btn btn-outline">
             Meet the Team
@@ -73,10 +79,10 @@ export default function Home() {
         </div>
 
         <div className={`card glass ${styles.card}`}>
-          <h3>Contact Us</h3>
+          <h3>Collaborate</h3>
           <p>
-            Have ideas or questions? Reach out for collaborations, partnerships
-            or student support.
+            Partner with us for workshops, projects, and technical events that
+            create meaningful impact in the power and energy domain.
           </p>
           <Link to="/contact" className="btn btn-outline">
             Contact Now
@@ -84,48 +90,71 @@ export default function Home() {
         </div>
       </section>
 
+      {/* NEW: Focus Areas Section (same card style, no UI break) */}
+      <section className={styles.highlights}>
+        <div className={`card glass ${styles.card}`}>
+          <h3>Smart Grids</h3>
+          <p>
+            Exploring intelligent power systems that improve efficiency,
+            reliability, and energy management.
+          </p>
+        </div>
+
+        <div className={`card glass ${styles.card}`}>
+          <h3>Renewable Energy</h3>
+          <p>
+            Promoting solar, wind, and sustainable energy solutions for a greener
+            future.
+          </p>
+        </div>
+
+        <div className={`card glass ${styles.card}`}>
+          <h3>Electric Mobility</h3>
+          <p>
+            Driving innovation in EV technology, charging infrastructure, and
+            energy optimization.
+          </p>
+        </div>
+      </section>
+
       {/* Why Join Section */}
       <section className={styles.whyJoin}>
         <h2>Why Join IEEE PES?</h2>
+
         <p>
-          By joining IEEE PES, you gain access to global resources, technical
-          insights, networking opportunities, and a platform to showcase your
-          skills.
+          Unlock opportunities to innovate, collaborate, and grow in one of the
+          most impactful engineering domains shaping the future of the world.
         </p>
+
         <div className={styles.reasonsGrid}>
           <div className="card glass">
             <h4>Global Network</h4>
             <br />
-            <p>Connect with members across 160+ countries.</p>
+            <p>
+              Connect with professionals and students across 160+ countries and
+              expand your global exposure.
+            </p>
           </div>
+
           <div className="card glass">
-            <h4>Knowledge Access</h4>
+            <h4>Technical Excellence</h4>
             <br />
-            <p>Stay updated with journals, conferences, and workshops.</p>
+            <p>
+              Gain access to IEEE resources, conferences, and cutting-edge
+              research in power and energy systems.
+            </p>
           </div>
+
           <div className="card glass">
-            <h4>Innovation</h4>
+            <h4>Real-World Impact</h4>
             <br />
-            <p>Collaborate on projects that make real-world impact.</p>
+            <p>
+              Work on innovative projects and initiatives that contribute to
+              sustainable energy solutions.
+            </p>
           </div>
         </div>
       </section>
-
-      {/* Quick Stats */}
-      {/*<section className={styles.statsSection}>
-        <div className={styles.statCard}>
-          <h2>200+</h2>
-          <p>Student Members</p>
-        </div>
-        <div className={styles.statCard}>
-          <h2>50+</h2>
-          <p>Events Organized</p>
-        </div>
-        <div className={styles.statCard}>
-          <h2>10+</h2>
-          <p>Industry Collaborations</p>
-        </div>
-      </section>*/}
     </div>
   );
 }

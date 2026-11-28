@@ -1,9 +1,16 @@
-import { useRef } from "react";
+import { useEffect, useState, useRef } from "react";
 import emailjs from "@emailjs/browser";
 import styles from "../styles/Contact.module.css";
 
 export default function Contact() {
   const form = useRef();
+
+  useEffect(() => {
+
+    document.title =
+      "Contact | IEEE PES BMSIT&M";
+
+  }, []);
 
   const sendEmail = (e) => {
     e.preventDefault();
@@ -106,6 +113,27 @@ export default function Contact() {
                 Send Message
               </button>
             </form>
+          </div>
+
+          <div className={styles.socialCard}>
+            <h2>Social Links</h2>
+            <div className={styles.socials}>
+              <div className={styles.socialLinks}>
+                <a href="mailto:ieeepes.bmsit@gmail.com" target="_blank" rel="noopener noreferrer">
+                  <i className="far fa-envelope"></i>
+                </a>
+              </div>
+              <div className={styles.socialLinks}>
+                <a href="https://www.instagram.com/ieee.pes_bmsit/" target="_blank" rel="noopener noreferrer">
+                  <i className="fab fa-instagram"></i>
+                </a>
+              </div>
+              <div className={styles.socialLinks}>
+                <a href="https://www.linkedin.com/company/ieee-pes-bmsit/" target="_blank" rel="noopener noreferrer">
+                  <i className="fab fa-linkedin-in"></i>
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </section>

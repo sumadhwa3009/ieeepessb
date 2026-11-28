@@ -1,0 +1,217 @@
+/* Form controls — mirrors MemberRegistration.module.css (glass inputs, accent focus) */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.fieldGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 1.5rem;
+}
+
+.fieldFull { grid-column: 1 / -1; }
+
+.field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.label,
+.legend {
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  color: var(--text-color);
+  padding: 0;
+}
+
+.required { color: #c62828; margin-left: 0.15rem; }
+
+.optionalTag {
+  margin-left: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: #4a525c;
+}
+
+.description {
+  margin: 0 0 0.45rem;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: #3f4650;
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid rgba(34, 34, 34, 0.35);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.62);
+  color: #111;
+  font-size: 1rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.textarea { min-height: 110px; resize: vertical; line-height: 1.5; }
+
+.input::placeholder,
+.textarea::placeholder { color: rgba(50, 50, 50, 0.7); }
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  border-color: var(--primary-color);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0 0 3px rgba(0, 98, 155, 0.25);
+}
+
+.input:disabled,
+.select:disabled,
+.textarea:disabled,
+.input[readonly] {
+  background: rgba(230, 235, 240, 0.7);
+  color: #3a3f47;
+  cursor: not-allowed;
+}
+
+.invalid { border-color: #c62828 !important; }
+
+.error {
+  display: flex;
+  gap: 0.35rem;
+  align-items: flex-start;
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #b71c1c;
+}
+
+.hint { margin-top: 0.35rem; font-size: 0.8rem; color: #4a525c; }
+
+.displayField { padding: 1rem; border: 1px solid rgba(0, 98, 155, 0.24); border-radius: 12px; background: rgba(0, 98, 155, 0.06); }
+.displayTitle { margin: 0 0 0.45rem; color: #004a75; font-size: 1rem; }
+.displayImage { display: block; width: min(100%, 320px); max-height: 360px; margin-top: 0.8rem; object-fit: contain; border-radius: 10px; background: #fff; }
+
+/* radio / checkbox groups */
+.group {
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.choices { display: flex; flex-direction: column; gap: 0.5rem; }
+.choicesInline { display: flex; flex-wrap: wrap; gap: 0.6rem 1.25rem; }
+
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid rgba(34, 34, 34, 0.25);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.choice:hover { background: rgba(255, 255, 255, 0.8); }
+.choice:has(input:checked) { border-color: var(--primary-color); background: rgba(0, 98, 155, 0.1); }
+.choice:has(input:focus-visible) { outline: 3px solid rgba(0, 98, 155, 0.55); outline-offset: 2px; }
+
+.choice input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--primary-color);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.toggleRow {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.toggleRow input { width: 18px; height: 18px; accent-color: var(--primary-color); }
+
+/* ---------- Participant "your details" card ---------- */
+
+.detailsList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 1.5rem;
+  margin: 0;
+}
+
+.detailsItem dt {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #3f4650;
+}
+
+.detailsItem dd {
+  margin: 0.15rem 0 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #111;
+  overflow-wrap: anywhere;
+}
+
+.detailsItemFull { grid-column: 1 / -1; }
+
+.formActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.5rem;
+}
+
+.stepper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid rgba(34, 34, 34, 0.25);
+  background: rgba(255, 255, 255, 0.4);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #3a3f47;
+}
+
+.stepActive { background: var(--primary-color); border-color: var(--primary-color); color: #fff; }
+.stepDone { background: rgba(67, 160, 71, 0.16); border-color: rgba(67, 160, 71, 0.5); color: #1f6a25; }
+
+@media (max-width: 640px) {
+  .fieldGrid,
+  .detailsList { grid-template-columns: 1fr; }
+  .input, .select, .textarea { font-size: 16px; } /* prevents iOS zoom-on-focus */
+  .formActions { flex-direction: column-reverse; align-items: stretch; }
+  .formActions > * { width: 100%; }
+}

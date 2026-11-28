@@ -1,0 +1,1308 @@
+/* =========================
+   SECTION WRAPPER
+========================= */
+
+.container {
+  padding: 4rem 2rem;
+  max-width: 1000px;
+  margin: auto;
+}
+
+/* =========================
+   TITLE
+========================= */
+
+.title {
+  font-size: 2.2rem;
+  text-align: center;
+  margin-bottom: 2rem;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+/* =========================
+   FORM CARD (Glass Style)
+========================= */
+
+.formCard {
+  padding: 2rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* =========================
+   INPUTS
+========================= */
+
+.input {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-color);
+  font-size: 0.95rem;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.input:focus {
+  border-color: var(--accent-color);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* =========================
+   QUESTION CARD
+========================= */
+
+.questionCard {
+  margin-top: 0.5rem;
+  padding: 0rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.questionCard h3 {
+  margin-bottom: 10px;
+  color: var(--accent-color);
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.button {
+  padding: 12px 16px;
+  margin-top: 12px;
+  margin-right: 10px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.25s ease;
+}
+
+/* Primary */
+.primary {
+  background: var(--accent-color);
+  color: #fff;
+}
+
+.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+/* Success */
+.success {
+  background: #28a745;
+  color: white;
+}
+
+.success:hover {
+  transform: translateY(-2px);
+}
+
+/* Warning */
+.warning {
+  background: #ffc107;
+  color: black;
+}
+
+.warning:hover {
+  transform: translateY(-2px);
+}
+
+/* Danger */
+.danger {
+  background: #dc3545;
+  color: white;
+}
+
+.danger:hover {
+  transform: translateY(-2px);
+}
+
+/* =========================
+   ACCESS BOX
+========================= */
+
+.accessBox {
+  max-width: 500px;
+  margin: 120px auto;
+  padding: 4rem;
+  text-align: center;
+  border-radius: 12px;
+  background: rgba(98, 240, 4, 0.15);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(98, 240, 4, 0.3);
+}
+
+.accessBox h2 {
+  margin-bottom: 25px;
+}
+
+.accessBox input {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+  .container {
+    margin: .25rem auto;
+
+  }
+
+  .title {
+    font-size: 1.4rem;
+  }
+
+  .formCard {
+    margin: 0.2rem;
+  }
+}
+
+.controlSection {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+@media (max-width: 500px) {
+  .container {
+    padding: 0;
+    margin: .3rem;
+  }
+
+  .title {
+    font-size: 1.2rem;
+  }
+}
+
+
+.quizList {
+  margin-top: 3rem;
+}
+
+.quizItem {
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.controlButtons {
+  margin-top: 10px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* =========================
+   DASHBOARD STATS
+========================= */
+
+.sectionTitle {
+  margin-bottom: 1.5rem;
+  text-align: left;
+  color: var(--primary-color);
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,
+      minmax(180px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.statCard {
+  padding: 1.5rem;
+  border-radius: 12px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transition: transform 0.2s ease;
+}
+
+.statCard:hover {
+  transform: translateY(-4px);
+}
+
+.statCard h3 {
+  margin-bottom: 10px;
+  font-size: 1rem;
+}
+
+.statCard p {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent-color);
+}
+
+.dashboardSubtitle {
+  text-align: left;
+  margin-bottom: 2rem;
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+.googleLoginButton {
+  width: 100%;
+  margin-top: 0;
+  padding: 14px 18px;
+
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* =========================
+   ADMIN PROFILE CARD
+========================= */
+
+.adminProfileCard {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  border-radius: 16px;
+  background:
+    rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  border:
+    1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.adminInfo {
+  flex: 1;
+}
+
+.adminAvatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  border:
+    3px solid var(--accent-color);
+}
+
+.adminName {
+  margin: 0;
+  color: var(--primary-color);
+  font-size: 1.2rem;
+}
+
+.adminEmail {
+  margin-top: 4px;
+  opacity: 0.75;
+  font-size: 0.95rem;
+}
+
+.adminBadge {
+  display: inline-block;
+  margin-top: .1rem;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background:
+    rgba(255, 193, 7, 0.15);
+  color:
+    var(--accent-color);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* =========================
+   ACTION CARDS
+========================= */
+
+.actionsGrid {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.actionCard {
+  padding: 1.5rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  transition: all 0.25s ease;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.actionCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+}
+
+.actionCard h3 {
+  margin-bottom: 10px;
+  color: var(--primary-color);
+}
+
+.actionCard p {
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+
+/* =========================
+   DYNAMIC SECTION
+========================= */
+
+.sectionCard {
+  margin-top: 2rem;
+  padding: 2rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* =========================
+   LEADERBOARD
+========================= */
+
+.podiumGrid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.podiumCard {
+  padding: 2rem;
+  border-radius: 18px;
+  text-align: center;
+  transition: transform 0.25s ease;
+  backdrop-filter: blur(12px);
+}
+
+.podiumCard:hover {
+  transform: translateY(-6px);
+}
+
+.gold {
+  background:
+    linear-gradient(135deg,
+      rgba(255, 215, 0, 0.25),
+      rgba(255, 215, 0, 0.08));
+
+  border:
+    1px solid rgba(255, 215, 0, 0.5);
+}
+
+.silver {
+  background:
+    linear-gradient(135deg,
+      rgba(192, 192, 192, 0.25),
+      rgba(192, 192, 192, 0.08));
+
+  border:
+    1px solid rgba(192, 192, 192, 0.4);
+}
+
+.bronze {
+  background:
+    linear-gradient(135deg,
+      rgba(205, 127, 50, 0.25),
+      rgba(205, 127, 50, 0.08));
+
+  border:
+    1px solid rgba(205, 127, 50, 0.4);
+}
+
+.podiumCard h2 {
+  margin: 10px 0;
+}
+
+.podiumCard h4 {
+  margin-top: 12px;
+  color: var(--accent-color);
+}
+
+/* =========================
+   RANK LIST
+========================= */
+
+.rankList {
+  margin-top: 2rem;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+}
+
+.rankCard {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  background:
+    rgba(255, 255, 255, 0.06);
+  border:
+    1px solid rgba(255, 255, 255, 0.12);
+  transition: all 0.2s ease;
+}
+
+.rankCard:hover {
+  transform: translateY(-2px);
+  background:
+    rgba(255, 255, 255, 0.09);
+}
+
+.rankCard h4 {
+  color: var(--accent-color);
+}
+
+.button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* =========================
+   DASHBOARD HEADER
+========================= */
+
+.dashboardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+/* =========================
+   LOGOUT BUTTON
+========================= */
+
+.logoutButton {
+  border: none;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  padding: 12px 18px;
+  cursor: pointer;
+  background:
+    rgba(255, 255, 255, 0.08);
+  color: var(--primary-color);
+  transition: all 0.2s ease;
+}
+
+.logoutButton:hover {
+  background:
+    rgba(255, 193, 7, 0.05);
+  color: var(--accent-color);
+  transform: translateY(-2px);
+}
+
+.logoutButton span {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.loginCard {
+  max-width: 500px;
+  margin: auto;
+  margin-top: 100px;
+  margin-bottom: 100px;
+  padding: 3rem;
+  border-radius: 20px;
+  background:
+    rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+  border:
+    1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.12);
+  text-align: center;
+}
+
+.loginCard h2 {
+  margin-bottom: 2rem;
+}
+
+.sectionHeader {
+  margin-bottom: 2rem;
+  color: var(--primary-color);
+}
+
+.sectionHeader h3 {
+  margin-bottom: 0.5rem;
+}
+
+.quizItem {
+  position: relative;
+
+  overflow: hidden;
+
+  transition: all 0.25s ease;
+}
+
+.quizItem:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+.quizItem::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 4px;
+  height: 100%;
+
+  background: var(--accent-color);
+}
+
+.leaderboardName {
+  font-size: 1.15rem;
+  font-weight: 700;
+
+  color: var(--primary-color);
+}
+
+.leaderboardUSN {
+  font-size: 0.9rem;
+
+  opacity: 0.7;
+
+  margin-top: 4px;
+}
+
+.questionText strong {
+  color: var(--accent-color);
+
+  font-weight: 700;
+}
+
+.questionText em {
+  font-style: italic;
+
+  opacity: 0.9;
+}
+
+.questionText u {
+  text-decoration: underline;
+}
+
+.contentContainer {
+  padding: 0;
+}
+
+/*LOADER*/
+.loaderOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(10px);
+}
+
+.loaderCard {
+  padding: 24px 32px;
+  border-radius: 16px;
+  background:
+    rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+  text-align: center;
+}
+
+.loaderSpinner {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 1rem;
+  border: 4px solid rgba(255, 255, 255, 0.2);
+  border-top: 4px solid var(--accent-color);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/*Quiz Modal - popup*/
+/* ==========================================================================
+   🌌 Premium Uniform Fullscreen Portal Integration (Quiz Preview & Leaderboard)
+   ========================================================================== */
+
+.quizModalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: var(--nav-color); /* Linked to glass dark filter overlay */
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  padding: 24px;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.quizModalContainer {
+  width: 100%;
+  max-width: 1250px;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius-lg); /* Linked to 20px uniform radius */
+  background: rgba(129, 129, 129, 0.7); /* Main dynamic glass card structure layer */
+  backdrop-filter: blur(50px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border); /* Linked to crisp uniform border */
+  box-shadow: var(--shadow-md); /* Linked to global 0 12px 28px blend shadow */
+  color: var(--text-color); /* Uniform high-contrast typography baseline */
+}
+
+.quizModalHeader {
+  flex-shrink: 0;
+  padding: 28px 34px 18px 34px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.quizModalTitle h3 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--text-color);
+  margin: 0 0 8px 0;
+}
+
+.quizModalTitle p {
+  color: var(--text-color);
+  opacity: 0.8;
+  font-size: 1rem;
+  margin: 0;
+}
+
+.closeModalBtn {
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-color);
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.closeModalBtn:hover {
+  transform: rotate(90deg);
+  background: #dc3545; /* Uniform dangerous/close action tone red */
+  color: var(--text-color1);
+  border-color: #dc3545;
+}
+
+.quizModalBody {
+  flex: 1;
+  overflow-y: auto;
+  padding: 34px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--glass-border) transparent;
+  scroll-behavior: smooth;
+}
+
+.quizModalBody::-webkit-scrollbar {
+  width: 8px;
+}
+
+.quizModalBody::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.quizModalBody::-webkit-scrollbar-thumb {
+  background: var(--glass-border);
+  border-radius: 999px;
+}
+
+/* ==========================================================================
+   📝 Question Box Wrappers & Horizontal Grid Layout Alignment
+   ========================================================================== */
+
+.adminResultCard {
+  background: rgba(255, 255, 255, 0.12); /* Clean nested contrast panel */
+  border-radius: 12px;
+  padding: 28px;
+  margin-bottom: 24px;
+  border: 1px solid var(--glass-border);
+  width: 100%;
+  box-sizing: border-box;
+  display: block;
+}
+
+.questionText {
+  color: var(--text-color);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.5;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  width: 100%;
+}
+
+.questionText p {
+  margin: 0;
+  width: 100%;
+}
+
+.optionsGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  width: 100%;
+}
+
+.optionItem {
+  margin: 0;
+  padding: 14px 18px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  color: var(--text-color);
+  font-size: 1rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Success Validation Block Layout */
+.correctResultCard {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  padding: 16px;
+  margin-top: 14px;
+  border: 1px solid var(--glass-border);
+  border-left: 5px solid var(--secondary-color); /* Linked cleanly to PES Green */
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.correctResultCard h4 {
+  color: var(--secondary-color); /* Linked cleanly to PES Green */
+  margin: 0 0 6px 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.correctResultCard p {
+  color: var(--text-color);
+  line-height: 1.6;
+  margin: 0;
+  font-size: 1rem;
+}
+
+/* Explanations Text Customization Box layout integration */
+.explanationBox {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  padding: 16px;
+  margin-top: 14px;
+  border: 1px solid var(--glass-border);
+  border-left: 5px solid var(--primary-color); /* Balanced visual match with IEEE Blue */
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.explanationBox h4 {
+  color: var(--primary-color); /* Linked cleanly to IEEE Blue */
+  margin: 0 0 6px 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.explanationBox p {
+  color: var(--text-color);
+  line-height: 1.6;
+  margin: 0;
+  font-size: 1rem;
+}
+
+/* ==========================================================================
+   📱 Adaptive Mobile Breakpoints Override 
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .quizModalOverlay {
+    padding: 12px;
+  }
+
+  .quizModalContainer {
+    max-height: 95vh;
+    border-radius: 12px;
+  }
+
+  .quizModalHeader {
+    padding: 20px 20px 14px 20px;
+    align-items: center;
+  }
+
+  .quizModalTitle h3 {
+    font-size: 1.4rem;
+    line-height: 1.3;
+  }
+
+  .quizModalTitle p {
+    font-size: 0.85rem;
+  }
+
+  .closeModalBtn {
+    width: 40px;
+    height: 40px;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+  }
+
+  .quizModalBody {
+    padding: 16px;
+  }
+
+  .adminResultCard {
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+
+  .questionText {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+  }
+
+  .optionItem {
+    padding: 12px 14px;
+    font-size: 0.9rem;
+  }
+
+  .explanationBox,
+  .correctResultCard {
+    padding: 12px;
+  }
+
+  .explanationBox p,
+  .correctResultCard p {
+    font-size: 0.9rem;
+  }
+}
+
+.correctResultCard,
+.explanationBox,
+.optionItem {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  flex: none !important;
+}
+
+.questionText p,
+.correctResultCard p,
+.explanationBox p {
+  width: 100% !important;
+  max-width: 100% !important;
+  display: block !important;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media screen {}
+
+@media (max-width: 768px) {
+
+  .adminProfileCard {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 1.25rem;
+  }
+
+  .adminInfo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .logoutButton {
+    margin-top: 0.5rem;
+    width: fit-content;
+  }
+}
+
+/*New CSS for tabs and 2&3 Tab*/
+
+/* ==========================================================================
+   🗂 Uniform Navigation Control Tabs
+   ========================================================================== */
+
+.adminTabsContainer {
+  display: flex;
+  gap: 10px;
+  margin: 2rem 0 1.5rem 0;
+  border-bottom: 2px solid var(--glass-border);
+  padding-bottom: 12px;
+}
+
+.tabBtn {
+  background: transparent;
+  border: none;
+  color: var(--text-color);
+  opacity: 0.65;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 10px 22px;
+  cursor: pointer;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+.tabBtn:hover {
+  opacity: 1;
+  background: var(--glass-bg);
+}
+
+.activeTab {
+  color: var(--text-color1) !important;
+  background: var(--primary-color) !important; /* IEEE Blue background anchor */
+  opacity: 1 !important;
+  box-shadow: var(--shadow-md);
+}
+
+/* ==========================================================================
+   👥 Users Directory - Styled Registry Strips
+   ========================================================================== */
+
+.adminDataGridTable {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 1.5rem;
+}
+
+.dataLogStrip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  gap: 20px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dataLogStrip:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.dataLogMetaBlock {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.userIconBadge {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--primary-color);
+  color: var(--text-color1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dataLogMetaBlock h4 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--text-color);
+  font-weight: 700;
+}
+
+.dataLogMetaBlock p {
+  margin: 4px 0 0 0;
+  font-size: 0.9rem;
+  color: var(--text-color);
+  opacity: 0.75;
+}
+
+.dataLogMetricsBadgeRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.95rem;
+  color: var(--text-color);
+}
+
+.dataLogMetricsBadgeRow span {
+  background: rgba(255, 255, 255, 0.4);
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  font-weight: 500;
+}
+
+.dataLogMetricsBadgeRow strong {
+  color: var(--text-color);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   📥 Accordion Framework & Submission View Logs
+   ========================================================================== */
+
+.accordionContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 1.5rem;
+}
+
+.accordionSegment {
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.accordionTriggerHeader {
+  padding: 18px 24px;
+  background: rgba(255, 255, 255, 0.15);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.accordionTriggerHeader:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.accordionTriggerHeader h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+.accordionTriggerHeader span {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-color);
+  background: var(--accent-color); /* IEEE Gold accent badge */
+  padding: 4px 12px;
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.accordionContentWorkspace {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Individual User Answer Wrapper Card */
+.submissionInnerLogCard {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.submissionTitleRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--glass-border);
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+
+.submissionTitleRow strong {
+  font-size: 1rem;
+  color: var(--text-color);
+  font-weight: 700;
+}
+
+.timestampNode {
+  font-size: 0.85rem;
+  color: var(--text-color);
+  opacity: 0.65;
+  font-weight: 500;
+}
+
+.nestedAnswersReviewGrid h5 {
+  margin: 0 0 10px 0;
+  color: var(--text-color);
+  opacity: 0.8;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+}
+
+.answersFlexContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+/* Individual Question Data Nodes */
+.answerDataNode {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid var(--glass-border);
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.5;
+  color: var(--text-color);
+}
+
+.answerDataNode span {
+  color: var(--primary-color); /* IEEE Blue question index identifiers */
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.answerDataNode strong {
+  font-weight: 500;
+  color: var(--text-color);
+}
+
+.emptyGridText {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: var(--text-color);
+  opacity: 0.6;
+  font-style: italic;
+  font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   📱 Dynamic Mobile Layout Formats
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .adminTabsContainer {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    gap: 4px;
+  }
+  
+  .tabBtn {
+    padding: 8px 14px;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+
+  .dataLogStrip {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px;
+    gap: 14px;
+  }
+
+  .dataLogMetricsBadgeRow {
+    flex-wrap: wrap;
+    gap: 6px;
+    width: 100%;
+    border-top: 1px solid var(--glass-border);
+    padding-top: 12px;
+  }
+  
+  .dataLogMetricsBadgeRow span {
+    font-size: 0.8rem;
+    padding: 4px 10px;
+  }
+
+  .accordionTriggerHeader {
+    padding: 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  
+  .accordionContentWorkspace {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .submissionInnerLogCard {
+    padding: 12px;
+  }
+
+  .submissionTitleRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}
